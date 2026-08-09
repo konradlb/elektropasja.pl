@@ -1,0 +1,182 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+
+import heroImg from '../assets/images/hero_installation_1786275643289.jpg';
+---
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content">
+      <div class="badge">Inżynierska precyzja. Nowoczesne technologie.</div>
+      <h1>Inżynierska <span class="highlight-amber">precyzja</span> w<br />Twojej instalacji.</h1>
+      <p>Zapewniam kompleksowe usługi elektryczne, szybkie usuwanie awarii, pomiary, automatykę domową oraz budowę zaawansowanych sieci komputerowych.</p>
+      <div class="actions">
+        <a href="tel:+48000000000" class="btn btn-accent">
+          <Icon name="lucide:phone" /> Pogotowie Elektryczne
+        </a>
+        <a href="#uslugi" class="btn btn-outline">Poznaj usługi</a>
+      </div>
+      
+      <div class="trust-indicators">
+        <div class="trust-item">
+          <Icon name="lucide:shield-check" />
+          <span>Uprawnienia SEP (E+D)</span>
+        </div>
+        <div class="trust-item">
+          <Icon name="lucide:zap" />
+          <span>Szybka diagnoza</span>
+        </div>
+        <div class="trust-item">
+          <Icon name="lucide:award" />
+          <span>Certyfikowany sprzęt</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-visual">
+      <div class="image-wrapper">
+        <Image src={heroImg} alt="Nowoczesne instalacje elektryczne i IT" width={800} height={600} />
+        <div class="tech-overlay">
+          <div class="status-dot"></div>
+          System Online
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: var(--space-xl) 0 var(--space-lg);
+    background: radial-gradient(circle at top right, rgba(6, 182, 212, 0.05), transparent 50%),
+                radial-gradient(circle at bottom left, rgba(245, 158, 11, 0.03), transparent 50%);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  @media (min-width: 992px) {
+    .hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 4rem;
+    }
+  }
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .badge {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-primary);
+    background: rgba(6, 182, 212, 0.1);
+    border: 1px solid rgba(6, 182, 212, 0.2);
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-md);
+  }
+  h1 {
+    font-size: var(--font-size-2xl);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-sm);
+  }
+  .highlight {
+    color: var(--color-primary);
+  }
+  .highlight-amber {
+    color: var(--color-electric);
+  }
+  p {
+    font-size: var(--font-size-lg);
+    color: var(--color-text-muted);
+    max-width: 650px;
+    margin-bottom: var(--space-lg);
+  }
+  .actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  /* Trust Indicators */
+  .trust-indicators {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+  .trust-item [data-icon] {
+    color: var(--color-primary);
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* Hero Visual */
+  .hero-visual {
+    position: relative;
+    width: 100%;
+  }
+  .image-wrapper {
+    position: relative;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(6, 182, 212, 0.1);
+  }
+  .image-wrapper img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+  .image-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 30px rgba(15, 23, 42, 0.6);
+    pointer-events: none;
+  }
+  .tech-overlay {
+    position: absolute;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--color-border);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--font-size-xs);
+    font-family: var(--font-mono);
+    color: var(--color-text-main);
+    z-index: 2;
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-success);
+    box-shadow: 0 0 8px var(--color-success);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  }
+</style>

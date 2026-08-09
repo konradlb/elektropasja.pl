@@ -1,0 +1,180 @@
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<header class="header" id="main-header">
+  <div class="container header-inner">
+    <a href="/" class="logo">
+      <Icon name="lucide:zap" class="logo-icon" />
+      <span>Elektropasja</span>
+    </a>
+
+    <button id="mobile-menu-btn" class="mobile-toggle" aria-label="Otwórz menu" aria-expanded="false">
+      <Icon name="lucide:menu" class="icon-menu" />
+      <Icon name="lucide:x" class="icon-close" />
+    </button>
+
+    <nav class="nav" id="main-nav">
+      <a href="/usterki">Usterki</a>
+      <a href="/pomiary">Pomiary</a>
+      <a href="/automatyka">Automatyka</a>
+      <a href="/sieci">Sieci</a>
+      <a href="/kontakt" class="btn btn-primary btn-sm">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Używamy event listenera na document, ponieważ Astro może nawigować między stronami i gubić state
+  document.addEventListener('astro:page-load', () => {
+    initMenu();
+  });
+  
+  // Inicjalizacja dla pierwszego ładowania
+  initMenu();
+
+  function initMenu() {
+    const btn = document.getElementById('mobile-menu-btn');
+    const nav = document.getElementById('main-nav');
+    const header = document.getElementById('main-header');
+
+    if (!btn || !nav || !header) return;
+
+    btn.addEventListener('click', () => {
+      header.classList.toggle('menu-open');
+      const isOpen = header.classList.contains('menu-open');
+      btn.setAttribute('aria-expanded', isOpen.toString());
+      
+      // Zablokuj scrollowanie strony gdy menu jest otwarte
+      if (isOpen) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    });
+
+    const links = nav.querySelectorAll('a');
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        header.classList.remove('menu-open');
+        btn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+</script>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.85); /* --color-bg-main with opacity */
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4.5rem;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+    color: var(--color-text-main);
+    position: relative;
+    z-index: 101;
+  }
+  .logo-icon {
+    color: var(--color-electric);
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  
+  .mobile-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--color-text-main);
+    cursor: pointer;
+    padding: 0.5rem;
+    z-index: 101;
+    margin-right: -0.5rem;
+  }
+  .mobile-toggle [data-icon] {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  .icon-close {
+    display: none;
+  }
+  .menu-open .icon-menu {
+    display: none;
+  }
+  .menu-open .icon-close {
+    display: block;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav a:not(.btn) {
+    font-weight: 500;
+    color: var(--color-text-muted);
+    transition: color 0.2s ease;
+    text-decoration: none;
+  }
+  .nav a:not(.btn):hover {
+    color: var(--color-primary);
+  }
+  .btn-sm {
+    padding: 0.5rem 1.25rem;
+    font-size: var(--font-size-xs);
+  }
+
+  @media (max-width: 860px) {
+    .mobile-toggle {
+      display: block;
+    }
+    .nav {
+      position: absolute;
+      top: 4.5rem;
+      left: 0;
+      right: 0;
+      height: calc(100vh - 4.5rem);
+      background: var(--color-bg-main);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      padding: 2rem;
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s ease;
+      z-index: 100;
+    }
+    .menu-open .nav {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+    .nav a:not(.btn) {
+      font-size: 1.5rem;
+    }
+    .btn-sm {
+      width: 100%;
+      max-width: 300px;
+      text-align: center;
+      font-size: 1.1rem;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+  }
+</style>

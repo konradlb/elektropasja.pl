@@ -1,0 +1,353 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+
+import imgAbout from '../assets/images/about_me_workspace_1786277573704.jpg';
+---
+
+<Layout title="Kontakt i O mnie | Elektropasja">
+  <Header />
+  <main class="page-container">
+    
+    <section class="about-section" id="o-mnie">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-content">
+            <div class="badge">O mnie</div>
+            <h2>Inżynier elektryk z 18-letnim doświadczeniem</h2>
+            <p class="lead">Specjalizuję się w kompleksowych instalacjach elektrycznych, budowie zaawansowanych sieci komputerowych i światłowodowych oraz wdrażaniu systemów automatyki budynkowej.</p>
+            <p>Przez blisko dwie dekady pracy w branży zdobyłem praktyczną wiedzę i umiejętności, które pozwalają mi realizować zlecenia z najwyższą inżynierską precyzją. Zamiast dzielić projekt na kilku podwykonawców, oferuję spójne podejście – od ułożenia kabli zasilających i światłowodów, przez montaż rozdzielnic i szaf RACK, aż po konfigurację inteligentnego domu i routerów.</p>
+            <p>Łączę tradycyjną elektrotechnikę z nowoczesnym światem IT, dostarczając niezawodne, bezpieczne i przemyślane rozwiązania dla domów oraz firm.</p>
+            
+            <div class="stats">
+              <div class="stat-item">
+                <span class="stat-number">18</span>
+                <span class="stat-label">Lat w branży</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">SEP</span>
+                <span class="stat-label">Uprawnienia E+D</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">IT</span>
+                <span class="stat-label">Sieci i Światłowody</span>
+              </div>
+            </div>
+          </div>
+          <div class="about-image-container">
+            <Image src={imgAbout} alt="Inżynier przy pracy - sprzęt diagnostyczny" width={600} height={700} class="rounded-img" />
+            <div class="image-accent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="kontakt">
+      <div class="container">
+        <div class="contact-header">
+          <h2>Porozmawiajmy o Twoim projekcie</h2>
+          <p>Potrzebujesz pomocy przy awarii, wycenie instalacji lub masz pytania dotyczące automatyki? Zapraszam do bezpośredniego kontaktu.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-methods">
+            <a href="tel:+48000000000" class="contact-card">
+              <div class="icon-wrapper">
+                <Icon name="lucide:phone" />
+              </div>
+              <div class="contact-details">
+                <h3>Zadzwoń do mnie</h3>
+                <p>+48 000 000 000</p>
+                <span class="note">Dostępny w nagłych awariach 24/7</span>
+              </div>
+            </a>
+            
+            <a href="mailto:kontakt@twojadomena.pl" class="contact-card">
+              <div class="icon-wrapper">
+                <Icon name="lucide:mail" />
+              </div>
+              <div class="contact-details">
+                <h3>Napisz wiadomość</h3>
+                <p>kontakt@twojadomena.pl</p>
+                <span class="note">Odpowiadam w ciągu 24 godzin</span>
+              </div>
+            </a>
+
+            <div class="contact-card static-card">
+              <div class="icon-wrapper">
+                <Icon name="lucide:map-pin" />
+              </div>
+              <div class="contact-details">
+                <h3>Obszar działania</h3>
+                <p>Warszawa i okolice (+50km)</p>
+                <span class="note">Dojazd do klienta na miejsce awarii i inwestycji</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-container">
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Wersja demonstracyjna - formularz nie wysyła wiadomości. Skonfiguruj backend lub podepnij usługę typu Formspree.');">
+              <h3>Wyślij szybką zapytanie</h3>
+              <div class="form-group">
+                <label for="name">Imię i nazwisko</label>
+                <input type="text" id="name" placeholder="Jan Kowalski" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Numer telefonu</label>
+                <input type="tel" id="phone" placeholder="+48 000 000 000" required />
+              </div>
+              <div class="form-group">
+                <label for="message">W czym mogę pomóc?</label>
+                <textarea id="message" rows="4" placeholder="Opisz krótko swój problem lub projekt..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary w-full">
+                <Icon name="lucide:send" class="btn-icon" /> Wyślij wiadomość
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .page-container {
+    padding-bottom: 4rem;
+  }
+  
+  /* About Section */
+  .about-section {
+    padding: 6rem 0;
+    border-bottom: 1px solid var(--color-border);
+    background: radial-gradient(circle at left center, rgba(6, 182, 212, 0.03), transparent 70%);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  @media (min-width: 992px) {
+    .about-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+  }
+  .badge {
+    font-family: var(--font-mono);
+    color: var(--color-electric);
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: inline-block;
+  }
+  .about-content h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+  }
+  .about-content .lead {
+    font-size: 1.25rem;
+    color: var(--color-text-main);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .about-content p {
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  
+  .stats {
+    display: flex;
+    gap: 2rem;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    flex-wrap: wrap;
+  }
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    line-height: 1;
+    font-family: var(--font-mono);
+  }
+  .stat-label {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .about-image-container {
+    position: relative;
+    padding: 1rem;
+  }
+  .rounded-img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-md);
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    border: 1px solid var(--color-border);
+  }
+  .image-accent {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 2rem;
+    left: 2rem;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    z-index: 1;
+  }
+
+  /* Contact Section */
+  .contact-section {
+    padding: 6rem 0;
+  }
+  .contact-header {
+    text-align: center;
+    margin-bottom: 4rem;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  .contact-header h2 {
+    font-size: clamp(2rem, 4vw, 2.5rem);
+    margin-bottom: 1rem;
+  }
+  .contact-header p {
+    color: var(--color-text-muted);
+    font-size: 1.125rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+  @media (min-width: 992px) {
+    .contact-grid {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+
+  .contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .contact-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    background: var(--color-bg-surface);
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  a.contact-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+  .icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    background: rgba(14, 165, 233, 0.1);
+    color: var(--color-primary);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+  .icon-wrapper [data-icon] {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .contact-details h3 {
+    font-size: 1.125rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-text-muted);
+  }
+  .contact-details p {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--color-text-main);
+  }
+  .contact-details .note {
+    font-size: 0.875rem;
+    color: var(--color-electric);
+  }
+
+  .contact-form-container {
+    background: var(--color-bg-surface);
+    padding: 3rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+  }
+  .contact-form h3 {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+  .form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: var(--color-bg-main);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    transition: border-color 0.2s ease, outline 0.2s ease;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: 2px solid rgba(14, 165, 233, 0.2);
+    border-color: var(--color-primary);
+  }
+  .w-full {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    box-sizing: border-box;
+  }
+  .btn-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+</style>
